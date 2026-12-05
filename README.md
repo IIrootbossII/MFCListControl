@@ -29,6 +29,7 @@ CSV 파일을 불러와 `CListCtrl`에 표 형태로 표시하고, 선택한 셀
 - **Close:** 현재 데이터와 리스트 초기화
 - **Font:** 글꼴 및 크기 변경
 - **OwnerData:** `LVN_GETDISPINFO`를 이용하여 요청받은 셀의 데이터 제공
+- **Owner Draw:** `OnDrawItem()`을 이용하여 각 셀의 배경색, 테두리 및 텍스트를 직접 출력
 - **열 개수 검사:** 데이터 행의 필드 개수가 헤더와 다르면 오류 메시지 출력
 
 
@@ -93,6 +94,13 @@ m_listCtrl.Invalidate();
 
 `CFontDialog`로 글꼴과 크기를 선택하고 `CFont::CreatePointFont()`, `SetFont()`를 이용해 리스트와 편집창에 적용합니다.
 
+### 3.7 Owner Draw를 이용한 사용자 지정 그리기
+
+`OnDrawItem()`을 이용하여 List Control의 각 셀을 직접 그리는 기능을 추가했습니다.
+
+`GetSubItemRect()`로 각 셀의 영역을 가져오고, `CBrush`와 `CPen`을 이용하여 Rose Gold 색상의 배경과 검은색 테두리를 출력했습니다.
+
+또한 `SetTextColor()`와 `TextOut()`으로 흰색 텍스트를 표시하고, 그리기가 끝난 후 `SelectObject()`를 통해 기존 GDI 객체를 복원하도록 구현했습니다.
 
 
 ## 4. 실행 화면 (Screenshots)
@@ -148,7 +156,13 @@ m_listCtrl.Invalidate();
 
 열 개수 불일치 시 오류 처리 코드에서 파일을 닫은 후 함수가 종료되지 않아 `ReadString()`이 다시 호출되는 문제가 있었습니다. 조건문과 `return`을 바로잡아 닫힌 파일을 다시 읽지 않도록 수정했습니다.
 
-### 6.4 향후 개선 사항
+### 6.4 Owner Draw 기능 추가
+
+기존 List Control의 기본 출력 방식에서 벗어나, CDC와 GDI 객체를 이용해 각 셀을 직접 그리는 기능을 구현했습니다.
+
+이 과정에서 `CBrush`, `CPen`, `Rectangle()`, `TextOut()`의 사용법과 `SelectObject()`를 통한 GDI 객체 관리 방법을 학습했습니다.
+
+### 6.5 향후 개선 사항
 
 - 다양한 CSV 문자 인코딩(UTF-8 등) 지원 및 검증
 - 잘못된 CSV 형식에 대한 상세 오류 안내

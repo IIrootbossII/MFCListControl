@@ -107,17 +107,17 @@ m_listCtrl.Invalidate();
 
 ### CSV 불러오기
 
-<img width="1138" height="651" alt="image" src="https://github.com/user-attachments/assets/27c8ddf5-2080-4600-9dc6-1b09d842d229" />
+<img width="1139" height="653" alt="image" src="https://github.com/user-attachments/assets/91855f07-288b-4dbd-9fd3-7394f91646c2" />
 
 
 ### 셀 편집
 
-<img width="1139" height="651" alt="image" src="https://github.com/user-attachments/assets/815dc460-0862-40bc-9a06-639ae8ef3067" />
+<img width="1138" height="653" alt="image" src="https://github.com/user-attachments/assets/e8ae90f9-a91c-4edc-9fb8-4c3615e4d005" />
 
 
 ### 글꼴 변경
 
-<img width="1137" height="651" alt="image" src="https://github.com/user-attachments/assets/bf692099-75bb-460e-b3f6-8805d27ae3b3" />
+<img width="1139" height="654" alt="image" src="https://github.com/user-attachments/assets/dd91eea0-e5bc-49bc-82cb-e3b1dd78ce17" />
 
 
 
